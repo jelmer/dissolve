@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Dissolve! This document provides 
 
 ### Prerequisites
 - **Rust toolchain** (1.70+): Install via [rustup.rs](https://rustup.rs/)
-- **Python** (3.8+): For the decorator package and testing
+- **Python** (3.11+): For the decorator package and testing
 - **Git**: For version control
 
 ### Initial Setup

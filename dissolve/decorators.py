@@ -33,15 +33,16 @@ Example:
 """
 
 import functools
-from typing import Any, Callable, Optional, TypeVar, Union
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 # Type variable for preserving function signatures
 F = TypeVar("F", bound=Callable[..., Any])
 
 
 def replace_me(
-    since: Optional[Union[tuple[int, ...], str]] = None,
-    remove_in: Optional[Union[tuple[int, ...], str]] = None,
+    since: tuple[int, ...] | str | None = None,
+    remove_in: tuple[int, ...] | str | None = None,
 ) -> Callable[[F], F]:
     """Mark a function as deprecated and suggest its replacement.
 

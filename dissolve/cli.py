@@ -5,10 +5,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Optional
 
 
-def find_dissolve_binary() -> Optional[str]:
+def find_dissolve_binary() -> str | None:
     """Find the dissolve Rust binary in PATH or common locations."""
     # First check if it's in PATH
     binary_path = shutil.which("dissolve")
