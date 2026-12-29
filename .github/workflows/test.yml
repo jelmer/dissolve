@@ -12,7 +12,9 @@ env:
 jobs:
   rust-tests:
     name: Rust Tests
-    runs-on: ${{ matrix.os }}
+    # GitHub is short of arm64 macOS runners. The matrix keeps the old label
+    # because required checks refer to it by name.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15-intel' || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
@@ -47,7 +49,9 @@ jobs:
 
   pythontests:
     name: Python Tests
-    runs-on: ${{ matrix.os }}
+    # GitHub is short of arm64 macOS runners. The matrix keeps the old label
+    # because required checks refer to it by name.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15-intel' || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
